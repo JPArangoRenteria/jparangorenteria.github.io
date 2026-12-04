@@ -1,84 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="Juan Pablo Arango Rentería is a Toronto-based research analyst working across computational neuroimaging, applied mathematics, and communications engineering.">
+  <title>Juan Pablo Arango Rentería — Research & Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172436;
+      --muted: #647184;
+      --navy: #101c2c;
+      --navy-soft: #1b2b40;
+      --teal: #83d8c2;
+      --paper: #f7f8f6;
+      --white: #fff;
+      --line: #e4e9e6;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+    }
 
-    <title>Juan Pablo Arango | CV</title>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #45a98e; outline-offset: 4px; border-radius: 3px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f5f6fa;
-            color: #252525;
-        }
+    .site-header { position: sticky; z-index: 10; top: 0; background: rgba(16, 28, 44, .96); backdrop-filter: blur(12px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: #fff; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-family: var(--display); font-size: .9rem; font-weight: 800; letter-spacing: -.025em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid rgba(131,216,194,.65); border-radius: 50%; color: var(--teal); font-size: .72rem; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: #d3dce4; text-decoration: none; font-size: .84rem; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links .nav-contact { border: 1px solid rgba(131,216,194,.65); border-radius: 999px; padding: 8px 15px; color: var(--teal); }
 
-        header {
-            background: #172b4d;
-            color: white;
-            padding: 45px 20px;
-            text-align: center;
-        }
+    .hero { position: relative; overflow: hidden; color: #fff; background: var(--navy); }
+    .hero::after { position: absolute; top: -225px; right: -120px; width: 610px; height: 610px; border: 1px solid rgba(131,216,194,.14); border-radius: 50%; content: ""; box-shadow: 0 0 0 65px rgba(131,216,194,.025), 0 0 0 130px rgba(131,216,194,.02); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: center; gap: 64px; min-height: 540px; padding-top: 70px; padding-bottom: 78px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--teal); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 20px; font-family: var(--display); font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 600; letter-spacing: -.065em; line-height: 1.06; }
+    h1 span { color: var(--teal); }
+    .hero-copy { max-width: 640px; margin-bottom: 30px; color: #c4cfda; font-size: 1.05rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 31px; color: #d9e1e8; font-size: .88rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta span::before { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); content: ""; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid transparent; border-radius: 6px; font-size: .88rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--teal); color: var(--navy); }
+    .button-primary:hover { background: #a0e8d5; }
+    .button-outline { border-color: #536174; color: #fff; }
+    .button-outline:hover { background: rgba(255,255,255,.07); }
+    .portrait-frame { position: relative; width: 230px; height: 280px; justify-self: center; padding: 10px; border: 1px solid rgba(131,216,194,.55); border-radius: 120px 120px 14px 14px; transform: rotate(2deg); }
+    .portrait-frame::after { position: absolute; z-index: -1; right: -14px; bottom: -14px; width: 100%; height: 100%; border: 1px solid rgba(131,216,194,.24); border-radius: inherit; content: ""; }
+    .portrait { width: 100%; height: 100%; display: block; border-radius: 110px 110px 8px 8px; object-fit: cover; object-position: center; }
 
-        main {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
+    .section { padding: 88px 0; }
+    .section-white { background: var(--white); }
+    .section-heading { max-width: 660px; margin-bottom: 39px; }
+    .section-kicker { margin-bottom: 9px; color: #2f927b; font-size: .73rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin-bottom: 12px; font-family: var(--display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.18; }
+    .section-intro { margin-bottom: 0; color: var(--muted); font-size: 1rem; }
+    .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .research-card { min-height: 190px; padding: 25px 27px; border: 1px solid var(--line); border-radius: 9px; background: #fff; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .research-card:hover { transform: translateY(-3px); border-color: #b7ddd3; box-shadow: 0 12px 30px rgba(24,56,48,.06); }
+    .card-number { margin-bottom: 18px; color: #368b78; font-family: var(--display); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+    .research-card h3, .timeline-card h3 { margin-bottom: 8px; font-family: var(--display); font-size: 1.08rem; letter-spacing: -.025em; }
+    .research-card p { margin-bottom: 0; color: var(--muted); font-size: .91rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .tag { padding: 6px 11px; border: 1px solid #dfe9e5; border-radius: 999px; color: #496458; background: #f5faf7; font-size: .77rem; }
 
-        .cv-container {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-        }
+    .timeline { position: relative; display: grid; gap: 20px; }
+    .timeline::before { position: absolute; top: 16px; bottom: 20px; left: 7px; width: 1px; background: #dbe5e1; content: ""; }
+    .timeline-card { position: relative; margin-left: 31px; padding: 24px 27px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .timeline-card::before { position: absolute; top: 30px; left: -31px; width: 13px; height: 13px; border: 3px solid var(--paper); border-radius: 50%; background: #419a83; content: ""; }
+    .timeline-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-bottom: 9px; }
+    .timeline-top h3 { margin: 0; }
+    .timeline-date { color: #388a77; font-size: .79rem; font-weight: 700; }
+    .timeline-org { margin-bottom: 10px; color: var(--muted); font-size: .88rem; }
+    .timeline-card p:last-child { margin-bottom: 0; color: #536174; font-size: .91rem; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .education-card { padding: 24px; border-left: 3px solid #59b59c; background: #f7faf8; }
+    .education-card h3 { margin-bottom: 5px; font-family: var(--display); font-size: 1rem; }
+    .education-card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
 
-        iframe {
-            width: 100%;
-            height: 900px;
-            border: none;
-        }
+    .contact { padding: 76px 0; color: #fff; background: var(--navy-soft); }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+    .contact h2 { max-width: 600px; margin-bottom: 9px; }
+    .contact p { margin-bottom: 0; color: #c4cfda; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a { display: inline-flex; align-items: center; min-height: 43px; padding: 0 14px; border: 1px solid #617082; border-radius: 5px; color: #fff; font-size: .83rem; text-decoration: none; }
+    .contact-links a:hover { border-color: var(--teal); color: var(--teal); }
+    footer { padding: 21px 0; color: #9daaba; background: var(--navy); font-size: .78rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
-        a {
-            color: #2457a7;
-        }
-    </style>
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: .77rem; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 38px; min-height: auto; padding-top: 70px; padding-bottom: 67px; }
+      .hero-copy { font-size: 1rem; }
+      .portrait-frame { grid-row: 1; width: 158px; height: 190px; justify-self: start; margin-left: 9px; }
+      .section { padding: 68px 0; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .brand { font-size: .8rem; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: .72rem; }
+      .nav-links .nav-contact { padding: 7px 10px; }
+      .research-grid, .education-grid { grid-template-columns: 1fr; }
+      .research-card { min-height: auto; }
+      .timeline-card { padding: 20px; }
+      .timeline-top { flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Juan Pablo Arango Rentería home"><span class="brand-mark" aria-hidden="true">JP</span> Juan Pablo Arango</a>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a class="nav-contact" href="#contact">Get in touch</a>
+      </div>
+    </nav>
+  </header>
 
-<header>
-    <h1>Juan Pablo Arango Rentería</h1>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner wrap">
+        <div>
+          <p class="eyebrow">Research · Mathematics · Engineering</p>
+          <h1>Juan Pablo<br><span>Arango Rentería</span></h1>
+          <p class="hero-copy">I work at the intersection of computational neuroimaging, applied mathematics, and engineering—building analytical tools to better understand complex biological and communications systems.</p>
+          <div class="hero-meta" aria-label="Professional details">
+            <span>Research Analyst</span>
+            <span>Toronto, Ontario</span>
+          </div>
+          <div class="actions">
+            <a class="button button-primary" href="cv/CVAcademic-4.pdf" target="_blank" rel="noopener">View my CV <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#research">Explore my work <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="portrait-frame">
+          <img class="portrait" src="assets/T0114014bcdd0789acd.webp" alt="Portrait of Juan Pablo Arango Rentería" width="230" height="280">
+        </div>
+      </div>
+    </section>
 
-    <p>
-        Applied Mathematics | Communications Engineering |
-        Computational Neuroscience
-    </p>
+    <section class="section section-white" id="research">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">What I’m curious about</p>
+          <h2>Research interests</h2>
+          <p class="section-intro">Bringing quantitative methods and computational thinking to questions in neuroscience, healthcare, and connected systems.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <p class="card-number">01 / IMAGING</p>
+            <h3>Computational neuroimaging</h3>
+            <p>Diffusion MRI, tractography, MEG source connectivity, and structural parcellation for studying the nervous system.</p>
+          </article>
+          <article class="research-card">
+            <p class="card-number">02 / CLINICAL ML</p>
+            <h3>Machine learning for health</h3>
+            <p>Predictive and explainable models for clinical phenotypes, pain characterization, and patient outcomes.</p>
+          </article>
+          <article class="research-card">
+            <p class="card-number">03 / METHODS</p>
+            <h3>Mathematical & statistical modeling</h3>
+            <p>Graph learning, stochastic modeling, statistical inference, and interpretable approaches to complex data.</p>
+          </article>
+          <article class="research-card">
+            <p class="card-number">04 / SIGNALS</p>
+            <h3>Signals & connected systems</h3>
+            <p>Digital signal processing, physiological time series, sensor fusion, and graph-based wireless network optimization.</p>
+          </article>
+        </div>
+        <div class="tag-list" aria-label="Selected tools and methods">
+          <span class="tag">Python</span><span class="tag">MNE-Python</span><span class="tag">MRtrix3</span><span class="tag">Machine learning</span><span class="tag">Signal processing</span><span class="tag">Graph neural networks</span><span class="tag">Diffusion MRI</span>
+        </div>
+      </div>
+    </section>
 
-    <p>
-        Toronto, Ontario, Canada
-    </p>
-</header>
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">A little about my path</p>
+          <h2>Experience</h2>
+          <p class="section-intro">Research and engineering roles spanning biomedical data, neuroimaging, telecommunications, and software.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="timeline-top"><h3>Research Analyst I</h3><span class="timeline-date">Oct 2025 – Dec 2026</span></div>
+            <p class="timeline-org">Hodaie Lab · University Health Network / University of Toronto · Toronto, ON</p>
+            <p>Developing diffusion neuroimaging and structural radiomics workflows, and supporting computational research into trigeminal neuralgia and chronic pain.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-top"><h3>Research Collaborator</h3><span class="timeline-date">2025 – Present</span></div>
+            <p class="timeline-org">Jie Gao Research Group · Carleton University · Ottawa, ON</p>
+            <p>Exploring graph neural networks and reinforcement learning for distributed radio resource scheduling in wireless networks.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-top"><h3>Research Collaborator</h3><span class="timeline-date">2025 – Present</span></div>
+            <p class="timeline-org">CUBIC Lab · Carleton University · Ottawa, ON</p>
+            <p>Applying machine learning and feature engineering to physiological signals and biomedical event classification.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-top"><h3>Engineering & software roles</h3><span class="timeline-date">2021 – 2024</span></div>
+            <p class="timeline-org">Ericsson · Nokia · Neurobotx · Ottawa, ON</p>
+            <p>Experience in 5G radio systems, embedded software and communication protocols, network testing, and biomedical device software.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<main>
+    <section class="section section-white" id="education">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Foundations</p>
+          <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>B.Eng. Communication Engineering (Co-operative)</h3>
+            <p>Carleton University · Ottawa, Ontario · 2020–2025</p>
+          </article>
+          <article class="education-card">
+            <h3>B.Math. Applied Mathematics, Honours</h3>
+            <p>University of Waterloo · Waterloo, Ontario · 2016–2020</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <h2>Curriculum Vitae</h2>
+    <section class="contact" id="contact">
+      <div class="contact-inner wrap">
+        <div>
+          <p class="section-kicker">Say hello</p>
+          <h2>Interested in research or a collaboration?</h2>
+          <p>I’d be glad to hear from you.</p>
+        </div>
+        <div class="contact-links" aria-label="Contact and social links">
+          <a href="mailto:juan.pablo.arango.renteria@gmail.com">Email me</a>
+          <a href="https://linkedin.com/in/juan-pablo-arango-0380b0191" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/JPArangoRenteria" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <p>
-        <a href="cv/Juan_Pablo_Arango_CV.pdf" download>
-            Download CV (PDF)
-        </a>
-    </p>
-
-    <div class="cv-container">
-
-        <iframe
-            src="cv/Juan_Pablo_Arango_CV.pdf">
-        </iframe>
-
+  <footer>
+    <div class="footer-inner wrap">
+      <span>© 2026 Juan Pablo Arango Rentería</span>
+      <span>Made with curiosity in Toronto.</span>
     </div>
-
-</main>
-
+  </footer>
 </body>
 </html>
